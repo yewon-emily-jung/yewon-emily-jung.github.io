@@ -236,7 +236,7 @@ button,input{font:inherit;color:inherit}
 .gatetag{align-self:flex-start;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:3px;margin:-4px 0 12px;font-size:10.5px}
 @media (min-width:1101px){
   html,body{overflow:hidden}
-  .stagewrap{height:calc(100dvh - 84px);min-height:0;align-items:center;padding-top:12px;padding-bottom:12px}
+  .stagewrap{height:calc(100dvh / var(--z, 1) - 84px);min-height:0;align-items:center;padding-top:12px;padding-bottom:12px}
   .rail,.cap{align-self:start;max-height:100%;overflow-y:auto;scrollbar-width:thin}
   .phone{align-self:center;transform-origin:center}
   .credits{height:84px;padding:6px 16px 0;overflow:hidden;font-size:12px;line-height:1.5}
@@ -1061,7 +1061,9 @@ button,input{font:inherit;color:inherit}
   $('#play').addEventListener('click', play);
 
   function fit(){
-    var ph = $('.phone'), st = $('.stagewrap'); ph.style.zoom = 1;
+    var ph = $('.phone'), st = $('.stagewrap'), root = document.documentElement; ph.style.zoom = 1;
+    var z = window.innerWidth <= 1100 ? 1 : Math.max(1, Math.min(1.6, window.innerWidth / 1500, window.innerHeight / 760));
+    root.style.setProperty('--z', z); root.style.zoom = z;
     if(window.innerWidth <= 1100) return;
     var avail = st.clientHeight - 24, need = ph.offsetHeight;
     ph.style.zoom = Math.max(.55, Math.min(1, avail / need));
