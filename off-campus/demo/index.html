@@ -239,6 +239,8 @@ button,input{font:inherit;color:inherit}
   .stagewrap{height:calc(100dvh / var(--z, 1) - 84px);min-height:0;align-items:center;padding-top:12px;padding-bottom:12px}
   .rail,.cap{align-self:start;max-height:100%;overflow-y:auto;scrollbar-width:thin}
   .phone{align-self:center;transform-origin:center}
+  .rail .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rail .tile:not(.on) .cell{--fs:12px}
   .credits{height:84px;padding:6px 16px 0;overflow:hidden;font-size:12px;line-height:1.5}
   .credits .names{margin-top:4px}
 }
